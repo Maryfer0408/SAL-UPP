@@ -1,0 +1,1054 @@
+/* === SOLO estilos de menús (scoped) === */
+
+html, body, #root{ height:100%; }
+
+/* .page-shell unificada (antes había 2) */
+.page-shell{
+  position:fixed;
+  inset:0;
+  width:100vw;
+  min-height:100dvh;
+  background:var(--bg);
+  display:grid;
+  place-items:start center;
+  padding:clamp(16px,4vw,40px) clamp(12px,3vw,24px);
+  overflow:auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+.page-shell .menu-card{
+  width:100%;
+  max-width:560px;
+  background:var(--card);
+  border-radius:26px;
+  padding:22px;
+  box-shadow:0 12px 32px rgba(0,0,0,.12);
+}
+
+.page-shell .menu-head{ display:flex; flex-direction:column; gap:2px; margin-bottom:10px; }
+.page-shell .menu-head .brand{ font-weight:900; color:#0f172a; font-size:22px; }
+.page-shell .menu-sub{ font-size:13px; color:#334155; }
+
+.page-shell .big-action{
+  display:grid; place-items:center;
+  width:100%; height:96px;
+  border:none; border-radius:16px;
+  background:var(--primary); color:#fff; font-weight:900; font-size:22px; letter-spacing:.3px;
+  box-shadow:0 6px 18px rgba(62,14,106,.28);
+  cursor:pointer; filter:none; transform:none; backface-visibility:hidden;
+}
+.page-shell .big-action:hover{ background:var(--primary-900); }
+
+.page-shell .link-code{
+  display:block; text-align:center; margin:10px 0 8px;
+  color:#5E6AD2; text-decoration:none; font-weight:700;
+}
+.page-shell .link-code:hover{ text-decoration:underline; }
+
+.page-shell .block{ background:#F7FAFF; border-radius:18px; padding:14px; margin-top:8px; }
+.page-shell .block h3{ margin:4px 4px 10px; font-size:20px; color:#0f172a; }
+
+.page-shell .class-card{
+  background:#EAF2FF; border-radius:12px; padding:12px;
+  display:grid; gap:6px; margin:8px 0;
+}
+.page-shell .class-row{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.page-shell .class-title{ font-weight:900; color:#1f2937; }
+.page-shell .class-sub{ color:#334155; font-weight:800; }
+
+.page-shell .badge{ padding:6px 10px; border-radius:20px; font-weight:900; font-size:12px; }
+.page-shell .badge.ok{ background:#dcfce7; color:#166534; }
+.page-shell .badge.warn{ background:#FEF3C7; color:#92400E; }
+.page-shell .badge.bad{ background:#fee2e2; color:#991b1b; }
+
+.page-shell .btn-pill{
+  border:none; border-radius:12px; padding:8px 14px; font-weight:900;
+  background:#3b266b; color:#fff; cursor:pointer;
+}
+
+.page-shell .grid-2{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:8px; }
+.page-shell .actions-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }
+
+/* IMPORTANTE: scoped para NO afectar el login */
+.page-shell .btn-secondary,
+.page-shell .btn-wide{
+  display:grid; place-items:center;
+  height:56px; width:100%;
+  border-radius:12px; text-decoration:none; font-weight:900; color:#fff;
+  background:#2c1258; cursor:pointer;
+}
+.page-shell .btn-secondary-ghost{ background:#efe9fb; color:#2c1258; }
+
+.page-shell .logout{
+  margin-top:10px; background:transparent; border:none;
+  color:#5679b9; font-weight:800; cursor:pointer;
+}
+
+.page-shell .empty{
+  background:#eef2f7; color:#475569; border-radius:12px; padding:10px 12px;
+}
+
+/* Tarjetas genéricas (catálogos) */
+.card-item{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:var(--surface);
+  border-radius:18px;
+  padding:14px 16px;
+  box-shadow:var(--shadow);
+}
+.ci-title{ font-weight:700; color:#333; }
+.ci-sub{ color:var(--muted); font-size:13px; margin-top:2px; white-space:pre-line; }
+.ci-right{ display:flex; gap:10px; align-items:center; }
+
+.pill{
+  height:24px;
+  padding:0 10px;
+  border-radius:12px;
+  background:var(--primary);
+  color:#fff;
+  border:0;
+  font-size:12px;
+  font-weight:700;
+  cursor:pointer;
+}
+.icon{ border:0; background:transparent; font-size:18px; cursor:pointer; }
+
+.btn-primary{
+  background:var(--primary);
+  color:#fff;
+  padding:14px 18px;
+  border-radius:20px;
+  border:0;
+  font-weight:700;
+  width:100%;
+}
+.btn-primary:hover{ background:var(--primary-900); box-shadow:0 6px 18px rgba(62,14,106,.25); }
+
+.grid-gestionar{ display:grid; gap:26px; padding:24px; }
+
+/* Badges genéricos */
+.badge{
+  display:inline-flex;
+  align-items:center;
+  padding:2px 10px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:700;
+}
+.badge.green{ background:#A7F3D0; color:#065F46; }
+.badge.red{ background:#F87171; color:#fff; }
+.badge.amber{ background:#FDE68A; color:#713F12; }
+.badge.purple{ background:#4C1D95; color:#fff; }
+
+.form-card{ background:#fff; border-radius:26px; padding:18px; box-shadow:var(--shadow); }
+.form-row{ display:grid; gap:8px; margin-bottom:12px; }
+.form-row input, .form-row select, .form-row textarea{
+  background:#E7EEF7;
+  border:0;
+  border-radius:12px;
+  padding:12px 14px;
+  outline:0;
+}
+.action-row{ display:flex; gap:14px; }
+
+/* ---- AdminManage (compacto y elegante) ---- */
+.menu-card.manage-narrow{
+  max-width: 520px;
+  padding: 24px 22px;
+  border-radius: 22px;
+  box-shadow: 0 10px 28px rgba(0,0,0,.10);
+}
+
+.manage-list{
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+/* Botón compacto */
+.manage-item{
+  height: 52px;
+  width: 100%;
+  border: 0;
+  border-radius: 14px;
+  padding: 0 16px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: .2px;
+  color: #fff;
+  cursor: pointer;
+  background: linear-gradient(180deg, #4A167B 0%, #2E0B52 100%);
+  box-shadow: 0 6px 16px rgba(46,11,82,.18);
+  transition: transform .06s ease, box-shadow .12s ease, opacity .12s ease;
+}
+.manage-item:hover{ transform: translateY(-1px); box-shadow: 0 8px 18px rgba(46,11,82,.20); }
+.manage-item:active{ transform: translateY(0); opacity: .92; }
+.manage-item:focus-visible{ outline: 2px solid rgba(62,14,106,.35); outline-offset: 2px; }
+
+/* Footer */
+.manage-footer{
+  margin-top: 16px;
+  display: flex;
+  justify-content: center;
+}
+.manage-back{
+  display:inline-block;
+  border: 1.5px solid #6E41A3;
+  color: #3E0E6A;
+  background: #fff;
+  border-radius: 10px;
+  font-size: 13px;
+  padding: 8px 14px;
+  text-decoration: none;
+  transition: background .12s ease, box-shadow .12s ease;
+}
+.manage-back:hover{ background: #F5F0FA; box-shadow: 0 3px 10px rgba(62,14,106,.12); }
+
+/* Desktop sutil */
+@media (min-width: 900px){
+  .menu-card.manage-narrow{ max-width: 560px; padding: 26px 24px; }
+  .manage-item{ height: 56px; font-size: 17px; }
+}
+
+/* ====== Vista tipo “smooth-card” (algunos catálogos) ====== */
+
+.smooth-card {
+  border-radius: 22px;
+  background: #ffffff;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  padding: 20px;
+}
+
+/* top-header unificado, usa colores del tema pero conserva margin-bottom */
+.top-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.top-header h1 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1e1e1e;
+}
+
+/* btn-back unificado (nuevo estilo pero mismo comportamiento) */
+.btn-back {
+  background:#EEE9F5;
+  color:#2B0A4A;
+  border:1px solid rgba(62,14,106,.15);
+  border-radius:10px;
+  padding:6px 10px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.btn-back:hover{ background:#E8E1F2; }
+
+.list-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;          /* valor más nuevo */
+  margin-top: 8px;
+  margin-bottom: 16px;/* conserva separación inferior anterior */
+}
+
+/* list-item unificado: layout flex + nuevo fondo/borde */
+.list-item {
+  background:#F4F1FA;
+  border:1px solid rgba(62,14,106,.10);
+  border-radius:16px;
+  padding:12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.item-info h4 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #2B094A;
+}
+
+.item-info p {
+  margin: 2px 0;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+/* Acciones en tarjetas (unificado) */
+.item-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+/* Botones */
+.btn-edit {
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-edit:hover{ background:var(--primary-900); }
+
+.btn-delete {
+  background:#FDECEC;
+  color:#991B1B;
+  border:1px solid rgba(239,68,68,.25);
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.btn-delete:hover{ background:#FBDADA; }
+.btn-delete[disabled]{ opacity:.5; cursor:not-allowed; }
+
+/* Formulario “suave” antiguo: ahora se controla por form-box del tema,
+   pero mantenemos inputs base globales */
+input, select {
+  border: 1px solid #c3bcd0;
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-size: 0.9rem;
+}
+
+/* Grid simple (reutilizable) */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+/* Botones en fila (antiguo) se mantiene como alias general */
+.btn-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+/* ===== Paleta original UPP + responsivo (tema principal) ===== */
+:root{
+  --bg:#D2D6DE;
+  --card:#FFFFFF;
+  --muted:#6B7280;
+  --text:#1E1E1E;
+  --ring:rgba(62,14,106,.35);
+  --primary:#3E0E6A;
+  --primary-900:#2B094A;
+  --ok:#22C55E;
+  --warn:#F59E0B;
+  --danger:#EF4444;
+  --radius:22px;
+  --shadow:0 8px 30px rgba(0,0,0,.08);
+}
+
+/* .menu-card general (fuera de page-shell) */
+.menu-card{
+  width:min(92vw, 900px);
+  background:var(--card);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding: clamp(14px, 2.4vw, 22px);
+}
+
+/* Listas con título/secundario */
+.title-row{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.sub-row .muted{ color:var(--muted); font-size:.92rem; }
+
+/* Badges estado refinados */
+.badge{
+  padding:3px 10px;
+  border-radius:999px;
+  font-size:.78rem;
+  font-weight:600;
+  background:#EEF2FF;
+  color:#334155;
+}
+.badge.ok{ background:#EAF9F0; color:#166534; }
+.badge.warn{ background:#FEF7E7; color:#92400E; }
+
+/* Pill de rol */
+.pill{
+  padding:2px 8px;
+  border-radius:999px;
+  font-size:.75rem;
+  font-weight:700;
+  background:#EEE9F5;
+  color:#2B0A4A;
+  border:1px solid rgba(62,14,106,.15);
+}
+.pill.admin{ text-transform:uppercase; }
+.pill.superadmin{ text-transform:uppercase; background:#E8E1F2; }
+
+/* Botones secundarios/ghost */
+.btn-ghost{
+  background:#EEE9F5;
+  color:#2B0A4A;
+  border:1px solid rgba(62,14,106,.15);
+  padding:6px 12px;
+  border-radius:10px;
+  font-weight:600;
+}
+.btn-ghost:hover{ background:#E8E1F2; }
+.btn-ghost[disabled]{ opacity:.5; cursor:not-allowed; }
+
+/* Formulario principal de catálogos (unificado) */
+.form-box{
+  background:#F6F2FB;
+  border:1px solid rgba(62,14,106,.10);
+  border-radius:16px;
+  padding:16px;
+  margin-top:12px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px 16px;
+}
+.form-box h2{
+  grid-column:1 / -1;
+  text-align:center;
+  margin:4px 0 8px;
+}
+
+.form-box input,
+.form-box select{
+  width:100%;
+  padding:10px 12px;
+  border-radius:12px;
+  border:1px solid #E6E7EB;
+  background:#FAFAFB;
+  outline:none;
+}
+.form-box input:focus,
+.form-box select:focus{
+  border-color:var(--primary);
+  box-shadow:0 0 0 3px var(--ring);
+  background:#fff;
+}
+
+/* Botones dentro del formulario */
+.btn-row{
+  grid-column:1 / -1;
+  display:flex;
+  gap:10px;
+  justify-content:space-between;
+}
+.btn-cancel{
+  background:#EEE9F5;
+  color:#2B0A4A;
+  border:1px solid rgba(62,14,106,.15);
+  padding:8px 14px;
+  border-radius:12px;
+  font-weight:700;
+}
+.btn-cancel:hover{ background:#E8E1F2; }
+
+.btn-save{
+  background:var(--primary);
+  color:#fff;
+  border:none;
+  padding:8px 14px;
+  border-radius:12px;
+  font-weight:700;
+}
+.btn-save:hover{ background:var(--primary-900); }
+
+/* Responsivo */
+@media (max-width: 820px){
+  .form-box{ grid-template-columns:1fr; }
+  .btn-row{ flex-direction:column; }
+}
+
+/* Pill para el usuario actual */
+.pill.me{
+  background: #EDE9FE;
+  color:#4C1D95;
+  border:1px solid rgba(76,29,149,.15);
+  padding:3px 10px;
+  border-radius:999px;
+  font-weight:700;
+  text-transform:uppercase;
+  font-size:.72rem;
+}
+
+/* Modal simple */
+.modal-mask{
+  position:fixed; inset:0; background:rgba(0,0,0,.35);
+  display:flex; align-items:center; justify-content:center; z-index:9999;
+}
+.modal-card{
+  background:#fff; width:min(92vw, 420px); border-radius:16px;
+  box-shadow:0 20px 60px rgba(0,0,0,.15);
+  padding:18px;
+}
+.modal-card h3{ margin:0 0 8px; color:#2B094A; }
+.modal-card p{ color:#374151; margin:0 0 14px; }
+.modal-actions{ display:flex; justify-content:flex-end; }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Filtros pequeños arriba de la lista */
+.filters-row .input-small {
+  flex: 1 1 140px;
+  min-width: 0;
+  border-radius: 999px;
+  border: 1px solid #e5e7eb;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+.btn-clear-filters {
+  flex: 0 0 auto;
+  border: none;
+  background: transparent;
+  color: #6b21a8;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.btn-ver-todo {
+  border: none;
+  background: transparent;
+  color: #4c1d95;
+  font-size: 12px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* --- Filtros de revisión de asistencias --- */
+
+.filters-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1.4fr 1.4fr auto;
+  gap: 8px;
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+
+.filter-select {
+  width: 100%;
+  border-radius: 999px;
+  border: 1px solid #e5e7eb;
+  background: #f9fafb;
+  padding: 6px 10px;
+  font-size: 12px;
+  color: #374151;
+}
+
+.filter-select:focus {
+  outline: none;
+  border-color: #4c1d95;
+  box-shadow: 0 0 0 1px rgba(76, 29, 149, 0.15);
+}
+
+.filter-clear {
+  border-radius: 999px;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+  padding: 6px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  color: #4b5563;
+}
+
+.filter-clear:hover {
+  background: #f3f4ff;
+}
+
+/* Botón pequeño de ver todo / próximas */
+.small-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 4px;
+  margin-bottom: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid #ddd6fe;
+  background: #eef2ff;
+  font-size: 12px;
+  color: #4c1d95;
+  cursor: pointer;
+}
+
+.small-toggle:hover {
+  background: #e0e7ff;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   AJUSTE FINO DESKTOP — evitar layout "estirado"
+   ========================================================= */
+
+@media (min-width: 1024px){
+
+  /* El contenedor ya no empuja tanto en vertical */
+  .page-shell{
+    place-items: start center;
+    padding: 24px 48px;
+  }
+
+  /* Card principal: ancho sí, alto natural */
+  .page-shell .menu-card{
+    max-width: 1100px;
+    padding: 22px 28px;
+    border-radius: 26px;
+  }
+
+  /* Botones grandes SOLO en móvil, no en desktop */
+  .page-shell .big-action{
+    height: 72px;          /* antes 96px */
+    font-size: 18px;
+  }
+
+  /* Botones secundarios menos altos */
+  .page-shell .btn-secondary,
+  .page-shell .btn-wide{
+    height: 48px;          /* antes 56px */
+    font-size: 15px;
+  }
+
+  /* Bloques con menos aire vertical */
+  .page-shell .block{
+    padding: 14px 16px;
+  }
+
+  /* Tarjetas internas más compactas */
+  .page-shell .class-card{
+    padding: 10px 12px;
+  }
+
+  /* Texto de secciones */
+  .page-shell .block h3{
+    font-size: 18px;
+    margin-bottom: 8px;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Próximo: azul suave */
+.pill-proximo {
+  background: #EFF6FF;
+  color: #1D4ED8;
+  border: 1px solid #93C5FD;
+}
+
+/* Periodo antiguo: rojo suave */
+.pill-antiguo {
+  background: #FEF2F2;
+  color: #B91C1C;
+  border: 1px solid #FCA5A5;
+}
+
+
+
+.pill.pill-blue {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #93c5fd;
+}
+
+.pill.pill-old {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fca5a5;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* ===== Botón Actualizar (mismo diseño del sistema) ===== */
+.btn {
+  border: none;
+  cursor: pointer;
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-weight: 600;
+  transition: 0.15s ease;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-refresh {
+  background: #4c1d95; /* morado del sistema */
+  color: white;
+  min-width: 140px;
+}
+
+.btn-refresh:hover {
+  opacity: 0.95;
+}
+
+/* ===== Registro pill (muy claro) ===== */
+.registro-pill {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  background: #f3f4f6;
+  color: #111827;
+}
+
+.registro-registrada {
+  background: #ecfdf3;
+  border-color: #86efac;
+  color: #166534;
+}
+
+.registro-sin_registro,
+.registro-sin-registrar,
+.registro-sinregistrar {
+  background: #fef2f2;
+  border-color: #fca5a5;
+  color: #991b1b;
+}
+
+
+
+
+
+
+
+
+/* =========================================================
+   MENU ADMIN — Ajustes para filtros + periodo-pill (SAL-UPP)
+   Pegar al FINAL del archivo
+   ========================================================= */
+
+/* 1) Evitar el grid de 4 columnas (rompía el layout) */
+.page-shell .filters-row{
+  display:flex !important;
+  gap: 10px;
+  margin-top: 8px;
+  margin-bottom: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* inputs usados por MenuAdmin.jsx */
+.page-shell .filter-input{
+  flex: 1 1 220px;
+  min-width: 180px;
+  width: 100%;
+  border-radius: 999px;
+  border: 1px solid #e5e7eb;
+  background: #f9fafb;
+  padding: 8px 12px;
+  font-size: 12.5px;
+  color: #374151;
+  outline: none;
+}
+
+.page-shell .filter-input:focus{
+  border-color: #4c1d95;
+  box-shadow: 0 0 0 2px rgba(76, 29, 149, 0.12);
+  background: #fff;
+}
+
+/* Asegura que el botón actualizar no se comprima feo */
+.page-shell .btn.btn-refresh{
+  flex: 0 0 auto;
+  min-width: 140px;
+}
+
+/* 2) Scroll interno para que no “estire” el card */
+.page-shell .class-list{
+  max-height: 360px;
+  overflow: auto;
+  padding-right: 4px;
+}
+
+/* 3) Meta row + docente-tag (si no los tienes definidos) */
+.page-shell .class-meta-row{
+  display:flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  color: #475569;
+  margin-top: 2px;
+}
+
+.page-shell .class-meta-estado{
+  font-weight: 700;
+  color: #334155;
+}
+
+.page-shell .class-meta-dia{
+  font-weight: 800;
+  color: #334155;
+}
+
+.page-shell .docente-tag{
+  display:inline-flex;
+  align-items:center;
+  width: fit-content;
+  margin-top: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #eef2ff;
+  color: #3730a3;
+  border: 1px solid rgba(99,102,241,.22);
+  font-weight: 800;
+  font-size: 12px;
+}
+
+/* 4) Periodo pill (nuevo) — separado del registro */
+.page-shell .periodo-pill{
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  border: 1px solid transparent;
+  background: #f3f4f6;
+  color: #111827;
+}
+
+.page-shell .periodo-pill .periodo-main{
+  font-weight: 900;
+}
+
+.page-shell .periodo-pill .periodo-hint{
+  font-weight: 700;
+  opacity: .9;
+}
+
+/* Próximo */
+.page-shell .periodo-proximo{
+  background: #EFF6FF;
+  color: #1D4ED8;
+  border-color: #93C5FD;
+}
+
+/* En curso */
+.page-shell .periodo-en_curso{
+  background: #ECFDF3;
+  color: #166534;
+  border-color: #86EFAC;
+}
+
+/* Antiguo */
+.page-shell .periodo-antiguo{
+  background: #FEF2F2;
+  color: #991B1B;
+  border-color: #FCA5A5;
+}
+
+/* Responsive: en pantallas pequeñas apilar más cómodo */
+@media (max-width: 520px){
+  .page-shell .filters-row{
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .page-shell .btn.btn-refresh{
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+
+/* Banner global de periodo (arriba de filtros) */
+.periodo-banner{
+  margin: 8px 4px 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  font-size: 12.5px;
+  font-weight: 800;
+  border: 1px solid transparent;
+}
+
+.periodo-en_curso{
+  background:#ecfdf3;
+  border-color:#86efac;
+  color:#166534;
+}
+
+.periodo-proximo{
+  background:#eff6ff;
+  border-color:#93c5fd;
+  color:#1d4ed8;
+}
+
+.periodo-antiguo{
+  background:#fef2f2;
+  border-color:#fca5a5;
+  color:#b91c1c;
+}
